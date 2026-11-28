@@ -1,941 +1,310 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PerformaTech | Driving Efficiency Through Advanced Technology</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --bg-dark: #070b14;
-      --bg-card: rgba(13, 21, 38, 0.75);
-      --bg-card-hover: rgba(20, 32, 58, 0.9);
-      --border-color: rgba(66, 120, 220, 0.2);
-      --border-glow: rgba(0, 102, 255, 0.4);
-      --cobalt-dark: #0044b3;
-      --cobalt: #0066ff;
-      --cobalt-light: #2e86de;
-      --cyan-bright: #00d2ff;
-      --silver-dark: #64748b;
-      --silver-mid: #94a3b8;
-      --silver-light: #e2e8f0;
-      --white: #ffffff;
-      --text-muted: #8ca0ba;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --font-main: 'Plus Jakarta Sans', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--silver-light);
-      font-family: var(--font-main);
-      overflow-x: hidden;
-      line-height: 1.6;
-      background-image: 
-        radial-gradient(circle at 15% 20%, rgba(0, 102, 255, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 60%, rgba(0, 210, 255, 0.08) 0%, transparent 45%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-    }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Navbar */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      background: rgba(7, 11, 20, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-color);
-      transition: all 0.3s ease;
-    }
-    .navbar-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 80px;
-    }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-    .logo-svg-wrap {
-      width: 44px;
-      height: 44px;
-      filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.45));
-    }
-    .brand-name {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--white);
-    }
-    .brand-name span {
-      background: linear-gradient(135deg, var(--cobalt-light), var(--cyan-bright));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-    .nav-link {
-      color: var(--silver-mid);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      transition: color 0.2s ease;
-    }
-    .nav-link:hover {
-      color: var(--cyan-bright);
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .btn-phone {
-      color: var(--silver-light);
-      text-decoration: none;
-      font-size: 14px;
-      font-family: var(--font-mono);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.2s ease;
-    }
-    .btn-phone:hover {
-      border-color: var(--cobalt);
-      color: var(--white);
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cobalt), var(--cobalt-dark));
-      color: var(--white);
-      text-decoration: none;
-      padding: 10px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 4px 20px rgba(0, 102, 255, 0.35);
-      transition: all 0.25s ease;
-      cursor: pointer;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 28px rgba(0, 102, 255, 0.55);
-      background: linear-gradient(135deg, #1a75ff, #0052cc);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 180px 0 100px;
-      position: relative;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(0, 102, 255, 0.12);
-      border: 1px solid var(--border-glow);
-      color: var(--cyan-bright);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 24px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 60px;
-      align-items: center;
-    }
-    .hero-title {
-      font-size: 52px;
-      font-weight: 800;
-      line-height: 1.15;
-      color: var(--white);
-      margin-bottom: 22px;
-      letter-spacing: -1px;
-    }
-    .hero-title .gradient-text {
-      background: linear-gradient(135deg, #ffffff 20%, var(--silver-light) 40%, var(--cyan-bright) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-subtitle {
-      font-size: 18px;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      max-width: 580px;
-      line-height: 1.7;
-    }
-    .hero-cta-group {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .btn-secondary {
-      background: rgba(148, 163, 184, 0.08);
-      color: var(--silver-light);
-      text-decoration: none;
-      padding: 10px 22px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      transition: all 0.2s ease;
-    }
-    .btn-secondary:hover {
-      background: rgba(148, 163, 184, 0.16);
-      border-color: var(--silver-mid);
-      color: var(--white);
-    }
-
-    /* Live Telemetry Card */
-    .telemetry-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-      position: relative;
-    }
-    .telemetry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .live-indicator {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--success);
-      font-weight: 600;
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--success);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--success);
-      animation: pulse 1.6s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.3); }
-    }
-    .metric-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .metric-box {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-    }
-    .metric-val {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--white);
-    }
-    .metric-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-top: 4px;
-    }
-    .overall-oee-box {
-      background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(0, 210, 255, 0.05));
-      border: 1px solid var(--border-glow);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .oee-number {
-      font-size: 38px;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      color: var(--cyan-bright);
-    }
-
-    /* Section Styling */
-    .section-pad {
-      padding: 100px 0;
-    }
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 60px;
-    }
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--cyan-bright);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 12px;
-      display: block;
-    }
-    .section-title {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-    }
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 16px;
-    }
-
-    /* Services Grid */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 32px 24px;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      flex-direction: column;
-    }
-    .service-card:hover {
-      transform: translateY(-6px);
-      background: var(--bg-card-hover);
-      border-color: var(--cobalt-light);
-      box-shadow: 0 16px 40px rgba(0, 102, 255, 0.15);
-    }
-    .service-icon-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: rgba(0, 102, 255, 0.15);
-      border: 1px solid var(--border-glow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      color: var(--cyan-bright);
-      margin-bottom: 24px;
-    }
-    .service-title {
-      font-size: 20px;
-      color: var(--white);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .service-text {
-      color: var(--text-muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    /* Interactive OEE Calculator */
-    .calc-wrapper {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 24px;
-      padding: 40px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 48px;
-    }
-    .input-group {
-      margin-bottom: 20px;
-    }
-    .input-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--silver-light);
-      margin-bottom: 8px;
-    }
-    .input-field {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 12px 16px;
-      color: var(--white);
-      font-family: var(--font-mono);
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .input-field:focus {
-      border-color: var(--cobalt-light);
-      box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.25);
-    }
-    .calc-results {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .res-metric {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .res-label {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-    .res-val {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--silver-light);
-      font-size: 16px;
-    }
-    .final-score-box {
-      text-align: center;
-      padding: 24px 0 10px;
-    }
-    .final-score-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--silver-mid);
-    }
-    .final-score-num {
-      font-size: 56px;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      color: var(--cyan-bright);
-      margin: 8px 0;
-    }
-    .badge-status {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    /* Contact / Assessment Form */
-    .contact-container {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 50px 40px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .form-col-full {
-      grid-column: span 2;
-    }
-    .btn-submit {
-      width: 100%;
-      padding: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      border: none;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--cobalt), var(--cobalt-dark));
-      color: var(--white);
-      cursor: pointer;
-      box-shadow: 0 4px 20px rgba(0, 102, 255, 0.35);
-      transition: all 0.2s ease;
-    }
-    .btn-submit:hover {
-      background: linear-gradient(135deg, #1a75ff, #0052cc);
-      transform: translateY(-2px);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 60px 0 30px;
-      background: rgba(4, 7, 14, 0.95);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 40px;
-    }
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 13px;
-      color: var(--silver-dark);
-    }
-
-    @media (max-width: 992px) {
-      .hero-grid, .calc-wrapper {
-        grid-template-columns: 1fr;
-      }
-      .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    @media (max-width: 768px) {
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-col-full {
-        grid-column: span 1;
-      }
-      .nav-menu, .btn-phone {
-        display: none;
-      }
-      .hero-title {
-        font-size: 36px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PerformaTech | Manufacturing Consulting: OEE, KPIs and Continuous Improvement</title>
+<meta name="description" content="PerformaTech is a manufacturing consulting firm in Cairo. We help plants measure OEE and KPIs the same way, find lost capacity and sustain improvements.">
+<link rel="canonical" href="https://performatech.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PerformaTech | Manufacturing Consulting: OEE, KPIs and Continuous Improvement">
+<meta property="og:description" content="Measure OEE and KPIs consistently, find lost capacity and sustain improvements on the shop floor.">
+<meta property="og:url" content="https://performatech.netlify.app/">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a5b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PerformaTech","url":"https://performatech.netlify.app/","description":"Manufacturing consulting: OEE, KPIs and continuous improvement.","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"telephone":"+201027666894","sameAs":["https://www.linkedin.com/company/https-performatech.netlify.app/"]}</script>
+<style>
+:root{--navy:#0b2a5b;--navy2:#08203f;--blue:#1558d6;--blue2:#e8f0fe;--grey:#5b6b82;--grey2:#8794a8;--line:#dbe3ef;--bg:#f5f8fc;--white:#fff;--ink:#14213a;--ok:#0f8a5f;--warn:#b7791f;--bad:#c0392b;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.6;font-size:16px}
+a{color:var(--blue)}
+img,svg{max-width:100%}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:6px;z-index:300}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+header.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;font-size:21px;letter-spacing:-.02em}
+.brand i{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-size:19px}
+.brand b{color:var(--blue)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:var(--grey);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;line-height:1.2}
+.btn-p{background:var(--blue);color:#fff}
+.btn-p:hover{background:#0f47ad}
+.btn-o{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-o:hover{background:var(--navy);color:#fff}
+.btn-w{border-color:#fff;color:#fff;background:transparent}
+.btn-w:hover{background:#fff;color:var(--navy)}
+.hero{background:linear-gradient(135deg,var(--navy2),var(--navy) 60%,#123d82);color:#fff;padding:84px 0 92px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9cc0ff;margin-bottom:14px}
+h1{font-size:46px;line-height:1.12;letter-spacing:-.025em;font-weight:800;margin-bottom:20px}
+.hero p.lead{font-size:18px;color:#d5e1f5;max-width:560px;margin-bottom:30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.card-ill{background:#fff;color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.card-ill .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.card-ill .t{font-weight:700}
+.card-ill .s{font-size:13px;color:var(--grey)}
+.tag{font-size:12px;font-weight:700;color:var(--warn);background:#fdf3dc;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.m{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.m b{display:block;font-size:22px;color:var(--navy)}
+.m span{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em}
+.oee-row{display:flex;justify-content:space-between;align-items:center;background:var(--blue2);border-radius:10px;padding:14px 16px}
+.oee-row b{font-size:30px;color:var(--blue)}
+.oee-row span{font-size:13px;color:var(--grey)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:70px;margin-top:14px}
+.bars i{flex:1;background:var(--blue);opacity:.85;border-radius:4px 4px 0 0}
+.bars i:nth-child(odd){background:#8fb3f5}
+section{padding:80px 0}
+.alt{background:var(--bg)}
+.sh{text-align:center;max-width:720px;margin:0 auto 46px}
+.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:10px}
+h2{font-size:34px;line-height:1.2;letter-spacing:-.02em;color:var(--navy);margin-bottom:14px}
+.sh p{color:var(--grey);font-size:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--grey);font-size:15px}
+.ic{width:44px;height:44px;border-radius:11px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:16px;font-size:17px}
+.num{font-weight:800;color:var(--blue);font-size:15px;margin-bottom:8px}
+.trust{padding:34px 0;border-bottom:1px solid var(--line)}
+.trust .container{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:center;color:var(--grey);font-size:14px}
+.trust strong{color:var(--navy);font-size:17px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about p{color:var(--grey);margin-bottom:14px;font-size:17px}
+.facts{display:grid;gap:14px}
+.fact{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:16px 18px}
+.fact b{color:var(--navy);display:block}
+.fact span{color:var(--grey);font-size:15px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px}
+label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+label span{color:var(--grey);font-weight:500}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #c3cfe0;border-radius:9px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;margin-bottom:16px}
+input:focus,select:focus,textarea:focus{outline:3px solid #b9d0ff;border-color:var(--blue)}
+.res{background:var(--bg);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.res .r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);color:var(--grey)}
+.res .r b{color:var(--navy)}
+.big{text-align:center;padding:12px 0}
+.big small{color:var(--grey);text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700}
+.big div{font-size:54px;font-weight:800;color:var(--blue);line-height:1.1}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.dl{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;background:var(--navy);color:#fff;border-radius:18px;padding:40px;margin-top:38px}
+.dl h3{font-size:26px;margin-bottom:10px}
+.dl p{color:#cfdcf3;margin-bottom:18px}
+.doc{background:#fff;border-radius:10px;padding:20px;color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.3);transform:rotate(2deg)}
+.doc b{color:var(--navy)}
+.doc small{color:var(--grey);display:block}
+.doc hr{border:0;border-top:3px solid var(--blue);width:36px;margin:10px 0}
+.contact{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:36px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.full{grid-column:1/-1}
+.notice{display:none;background:#e6f6ee;border:1px solid #9bd7b9;color:#0a5c3e;padding:14px 16px;border-radius:10px;margin-bottom:18px;font-weight:600}
+.quote{max-width:820px;margin:0 auto;text-align:center}.quote blockquote{font-size:24px;line-height:1.5;color:var(--navy);font-weight:600;letter-spacing:-.01em;position:relative;padding-top:34px}.quote blockquote:before{content:"\201C";position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-size:72px;color:var(--blue);line-height:1}.quote cite{display:block;margin-top:20px;font-style:normal;font-weight:700;color:var(--grey);font-size:15px}.quote cite b{color:var(--navy)}
+.alt2{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+footer{background:var(--navy2);color:#b8c7e0;padding:56px 0 28px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:34px}
+footer h4{color:#fff;margin-bottom:12px;font-size:15px}
+footer a{color:#b8c7e0;text-decoration:none;display:block;padding:3px 0;font-size:15px}
+footer a:hover{color:#fff}
+.fb{border-top:1px solid #1f3a66;padding-top:20px;font-size:13px;color:#8aa0c4}
+.wa{position:fixed;right:18px;bottom:18px;z-index:120;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.wa svg{width:28px;height:28px;fill:#fff}
+.menu-btn{display:none}
+@media(max-width:992px){.hero-grid,.about,.calc,.dl{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:38px}.fgrid{grid-template-columns:1fr 1fr}.doc{transform:none}}
+@media(max-width:700px){.quote blockquote{font-size:19px}.m{padding:10px 4px;min-width:0}.m b{font-size:18px}.m span{font-size:10px;letter-spacing:.02em}.metrics{gap:8px}.card-ill{padding:18px}nav{display:none}.nav .btn-p{padding:10px 14px;font-size:14px}.grid3,.grid4,.fg,.fgrid{grid-template-columns:minmax(0,1fr)}h1{font-size:32px}h2{font-size:27px}section{padding:56px 0}.hero{padding:52px 0 60px}.calc,.contact,.dl{padding:22px}.big div{font-size:44px}}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav"><div class="container nav-in">
+  <a class="brand" href="#top" aria-label="PerformaTech home"><i>P</i><span>Performa<b>Tech</b></span></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#process">How we work</a></li><li><a href="#calculator">OEE calculator</a></li><li><a href="#insights">Insights</a></li>
+  </ul></nav>
+  <a class="btn btn-p" href="#contact">Book a Plant Assessment</a>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="container hero-grid">
+  <div>
+    <div class="eyebrow">Manufacturing consulting, Cairo</div>
+    <h1>Measure performance the same way. Find the lost capacity. Keep the gains.</h1>
+    <p class="lead">PerformaTech helps manufacturing teams define OEE and KPIs clearly, uncover bottlenecks and hidden capacity, and build the daily routines that sustain improvement.</p>
+    <div class="cta"><a class="btn btn-p" href="#contact">Book a Plant Assessment</a><a class="btn btn-w" href="#calculator">Try the OEE Calculator</a></div>
+  </div>
+  <div class="card-ill" role="img" aria-label="Illustrative OEE example, not client data">
+    <div class="top"><div><div class="t">Sample packaging line OEE</div><div class="s">Illustrative example, not client data</div></div><span class="mt">SAMPLE DATA</span></div>
+    <div class="metrics"><div class="m"><b>92.4%</b><span>Availability</span></div><div class="m"><b>88.1%</b><span>Performance</span></div><div class="m"><b>98.6%</b><span>Quality</span></div></div>
+    <div class="oee-row"><div><div style="font-weight:700;color:var(--navy)">Overall Equipment Effectiveness</div><span>Availability x Performance x Quality</span></div><b>80.3%</b></div>
+    <div class="bars" aria-hidden="true"><i style="height:92%"></i><i style="height:88%"></i><i style="height:99%"></i><i style="height:80%;background:#0b2a5b"></i></div>
+  </div>
+</div></section>
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container navbar-content">
-      <a href="#" class="brand-logo">
-        <div class="logo-svg-wrap">
-          <!-- Official PerformaTech Vector SVG Logo -->
-          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M44 32C41 32 39 33 37 35L33 33L30 38L34 41C33.5 43 33.5 45 34 47L30 50L33 55L37 53C39 55 41 56 44 56L44 60L49 59.5L49 55.5C50 55.2 51 54.8 52 54.2L44 46.2V32Z" fill="#94A3B8"/>
-            <path d="M44 20L44 80L50 78V62H60C74 62 82 52 82 41C82 30 74 20 60 20H44Z" fill="url(#pBlueGrad)"/>
-            <path d="M50 30H60C68 30 72 35 72 41C72 47 68 52 60 52H50V30Z" fill="#070B14"/>
-            <rect x="52" y="42" width="4" height="10" rx="1" fill="#0066FF"/>
-            <rect x="58" y="36" width="4" height="16" rx="1" fill="#0088FF"/>
-            <rect x="64" y="30" width="4" height="22" rx="1" fill="#00D2FF"/>
-            <defs>
-              <linearGradient id="pBlueGrad" x1="44" y1="20" x2="82" y2="80" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#0066FF"/>
-                <stop offset="1" stop-color="#003899"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <span class="brand-name">Performa<span>Tech</span></span>
-      </a>
+<div class="trust"><div class="container"><span>Companies we have worked with</span><img class="clogo" src="data:image/jpeg;base64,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" alt="Misr For Dyeing &amp; Processing logo" style="height:56px;width:auto"><strong>Misr For Dyeing</strong><span>and other manufacturing companies</span></div></div>
 
-      <ul class="nav-menu">
-        <li><a href="#services" class="nav-link">Services</a></li>
-        <li><a href="#calculator" class="nav-link">OEE Calculator</a></li>
-        <li><a href="#assessment" class="nav-link">Plant Assessment</a></li>
-        <li><a href="https://lnkd.in/p/esCfWp_A" target="_blank" class="nav-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
-      </ul>
+<section id="about"><div class="container about">
+  <div>
+    <div class="kick">About PerformaTech</div>
+    <h2>Consulting for manufacturing performance</h2>
+    <p>PerformaTech is a manufacturing consulting firm based in Cairo, focused on operational excellence, KPIs, OEE and continuous improvement.</p>
+    <p>We work with plants to agree on how performance is measured, find where capacity is lost, and keep improvements in daily routines on the shop floor.</p>
+    <a class="btn btn-o" href="#contact">Talk to us</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Clear definitions first</b><span>Teams agree what counts as good output, a stop or scrap before any number is reported.</span></div>
+    <div class="fact"><b>Floor-level, practical</b><span>Methods such as Gemba walks, 5-Whys and standard work, applied on the line with the people who run it.</span></div>
+    <div class="fact"><b>General manufacturing</b><span>Pharmaceutical, food and beverage, packaging, chemicals and other production environments.</span></div>
+  </div>
+</div></section>
 
-      <div class="nav-actions">
-        <a href="tel:01027666894" class="btn-phone"><i class="fa-solid fa-phone"></i> 01027666894</a>
-        <a href="#assessment" class="btn-primary">Schedule a Plant Visit</a>
-      </div>
+<section id="services" class="alt"><div class="container">
+  <div class="sh"><div class="kick">Core expertise</div><h2>What we do</h2><p>Practical improvement methods that connect machine operations to management decisions.</p></div>
+  <div class="grid3">
+    <div class="card"><div class="ic">OEE</div><h3>OEE and TEEP Optimization</h3><p>Measure and reduce the Six Big Losses. We look for the causes behind micro-stops, slow cycles and changeover delays.</p></div>
+    <div class="card"><div class="ic">BI</div><h3>BI and Decision Support</h3><p>Production dashboards and Power BI reporting that show plant managers line output and KPI deviations.</p></div>
+    <div class="card"><div class="ic">RCA</div><h3>Root Cause Investigation</h3><p>Structured methods (Fishbone, 5-Whys, DMAIC) to address recurring downtime and quality defects.</p></div>
+    <div class="card"><div class="ic">5S</div><h3>Lean Manufacturing and 5S</h3><p>Workplace organization, standard work and flow, to cut physical waste and operator idle time.</p></div>
+    <div class="card"><div class="ic">OpEx</div><h3>Operational Excellence</h3><p>Operational reviews that set SOPs, Good Documentation Practices (GDP) and capacity utilization.</p></div>
+    <div class="card"><div class="ic">TR</div><h3>Supervisory Training</h3><p>Hands-on workshops that help frontline supervisors spot bottlenecks, run Gemba walks and sustain daily KPIs.</p></div>
+  </div>
+</div></section>
+
+<section id="training"><div class="container">
+  <div class="sh"><div class="kick">Training programs</div><h2>Training for plant teams</h2><p>Practical sessions for operators, technicians and supervisors, built around the records and routines they use every day.</p></div>
+  <div class="grid3">
+    <div class="card"><div class="ic">DI</div><h3>Data Integrity and Good Documentation Practices</h3><p>Why accurate records protect product quality and the people who keep them. Covers the ALCOA principles and the key data recorded at each production step.</p></div>
+    <div class="card"><div class="ic">GDP</div><h3>Correcting records the right way</h3><p>How to correct an entry so the original stays readable, with the date and signature, and what never to do. Built on short real-floor situations.</p></div>
+    <div class="card"><div class="ic">Q</div><h3>Workshops and knowledge checks</h3><p>Group discussion of everyday shop-floor cases, followed by a short multiple-choice check so supervisors can see what the team understood.</p></div>
+  </div>
+  <p style="text-align:center;color:var(--grey);margin-top:22px;font-size:15px">Delivered on site to workers and supervisors. Ongoing work with a manufacturing client for over a year, covering all of its departments and sections. Content is adapted to each plant's own process and forms.</p>
+</div></section>
+
+<section id="testimonial"><div class="container"><div class="quote">
+  <div class="kick" style="margin-bottom:6px">Client feedback</div>
+  <blockquote>PerFormaTech helped us a great deal through their services: training on data integrity, training on calculating rates, breakdowns, stoppages and OEE, and helping change our workers' mindset so they became truly qualified.</blockquote>
+  <div style="margin-top:18px"><img class="clogo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAYGBgYHBgcICAcKCwoLCg8ODAwODxYQERAREBYiFRkVFRkVIh4kHhweJB42KiYmKjY+NDI0PkxERExfWl98fKcBBgYGBgcGBwgIBwoLCgsKDw4MDA4PFhAREBEQFiIVGRUVGRUiHiQeHB4kHjYqJiYqNj40MjQ+TERETF9aX3x8p//CABEIAMcBLAMBIgACEQEDEQH/xAAwAAEAAwEBAQAAAAAAAAAAAAAAAwQFAgEGAQEAAwEAAAAAAAAAAAAAAAAAAQIDBP/aAAwDAQACEAMQAAAC+qAAAAAAAAAAAAAAAAAAAAARVs5t08vzm22Lnzc9o3VWz0Zei8AAAAAAAAAAAAAMW7kcmwc2oAAGvd+b+k7MA6MwAgRyA5OlGxS0w0qAAAAABm5utk8HQGV0nO1rTE81smshSz6D5/6TpyDrxEcK+V5s8e+R9BRvbZx49iSlsvcyd6JYW7W1pxcL1C8AAAHOVnbmprec2uUMNNGDQxd89jKtelElxvFs9VejPTZul0ZMK9n8+t/nSyLRr0ruZeuhhbGHjfU0OK+9Mq1R3+bSTFl60rS0r8VokxLuXnba8kq60o73zv0VbIpXRl85ZvY/D0a+Rcs2iXF2MsmsIZQa7GQki+hrPvPWH05QbWdtZXqRcD3Qyte9cqjJ1zbbuVq43TjFvZukmri/SVYQaPze9DM6g9x01pztwpXQC0M3SUn5u9q18NO86XNrO17j6lozedqeEE7I2p7S81+Xa12d3PlUNnJ4ujanOzn+bs8c8HT9Bka7twy7lhCnJLxE42+TGLbu9VkN6AAAAPn/AKBlbN0i0IJ0xiebjHSjeNaBeAgEkUqoLAAAAAACpBlbSGlQDO5zvpvPdKAFazEhMAGfYpawZMxrKdwC0AAAFexEhMAUeJ7WN8zmbylodWle0rnWqvlLc8a+NDuO/wAkcVkQJ+SDWyda9cSzz5lfVxdqltTmtsVKzWSqzFNxLLOs9WqzFRt8HvnXUxXlm8K2tj7FoDozAAA54lVkLQArWVVayAWAAAAAAAI5EKN4iQtAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//EAAL/2gAMAwEAAgADAAAAIQAAAAAAAAAAAAAAAAAAAAC8gDgAAAAAAAAAAAAAAgggkigAAiRQgAAAAAAIgkagkABQi9QgYgAAAALinhhWAWghm5NzdR4SAUaohF11aRU0F6FR1ogAE0YXw4YoSI+UkUgWQAAAAAwQ4ggAgEwAAAAAADwghCQgAghAQgggggAgs2ajF1U0YzVsoWGmqTwgAAAIAAAwwAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//EAAL/2gAMAwEAAgADAAAAEPPPPPPPPPPPPPPPPPPPPPMwYe/PPPPPPPPPPPPPMAgggvvPOdPtvPPPPPPIQlAQgfPpHUnjF/PPPPbAsfQqsvvDmtIlUuhxrcFqbFuYXojfidDOWZHfLKQzFxRfoH1qD6n9/PPPPLfvzX/P/L/PPPPPPPv8/Nvctd8te+ecfdv+RfRcrOUJ3X+Z3eZLD2HvPPPDvPPXfPPPPPPPLPfPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP//EADcRAAIBAwIFAgQCCAcAAAAAAAECAwAEEQUSEyExQVFhcRAUIjIgMAYjM0JigaGxJEBQcpHB0f/aAAgBAgEBPwD/ACs2o2UQbdOmR2Byan128dzwsRr25An+tWevTBwtyAynqwGCKivLWUgRzox8A8/z9cv5OKbZGIUAb/Un8Oi3z3EbRSHLp0PkfFmVRlmAHk0ksUmdkitjwQad0jUs7BVHUk4qLUbKWQRpOCx6DB/I1kAajNg9dv8Ab4WFkk/EkmcpDGPqar60a1uGjzleqt5B+H6OqvHnbPMIAB6E/CWRIo2kc4VRkmhxdUmlllcpBGCfYeB61olqIbXit90nP2XtV64u47i4kJ4EYKwjpvfpurQLXLSXDDp9K+/etTtLy4ePgTBQBzXcRVnFLFbRpLJvcDm34bvUYrRgJYpcHo4AIq4sEuRJcWk3F5ksh+4fC8Py+mWcA6yfrHqf/EaPBKfuhfYT6VHG8jqiKSxOABVtBb6ZIstxcfrcfs059fNWl2t0hdI3VexYAZ9q1m7aeZbOHnhhux3bxVzEILe10+M/VK43keO5q/cng2UPJpeRx+6g61rkqJwLSPkka5IqHFjpSsRzWPcf9xrSYZLq/wCK7E7PrY+TV5cy3eoCzEpijDbSfJq30qe0vInimLRZO8dO1azeTm8EMUjgIAMKcZY1Kb5LdLa3LPMEBlkJ6Z7ZPev0faVhc7ySNy9fNTRRzRtHIuVYcxVxFcabefQxGOaN5FXEMd/Cbq3XEg/bRj+4rVBxbWxnXmvD2H0IpVaPRdm07p5hsHc9P/KzHpUGBhruQe+wVpli17O0kpJRTlj3Y+K1K9Syt8JgORhF8etaFZlma7k9Qmf6mnmjOulpHAWJSAT6LWlhriWe9cfedsfooqdvmdRb+ObA9s4Fa6xWwwO8iitEjSGxMrkDexJJ8DlWq6SZi08H3/vL5x4rRdQmmZoJSWKrlWPX2NLITqxfZvPGbavrnlUcOyIruO45LN3JPerW1itYhHGDjOST1J+F3Zw3ceyQdOjDqKj0i/tZhJbzIfflkeCK1O5uVi+XktUi3HcSvRvarK6vp4IxFaxkxrsWVj0qPQriWQvczjmcnHMmprqz02AIuMgfSg6mokudUvMsev3Hsq1HGkaKiDCqMAVq0Ei6g/LlIQVPnNQQrDDHEvRVAqINb3sfEGCko3fyNahZ/N25jDbTkEGrawKWwhncOApUAdAD/wB1s1dV2LLAw6B2B3Vp2mrab3Z98j9TUGlGPUnuCVKZLKO+W/FqWnm9SMBwpUk5Iz1qxtflbZIS24jOT7mpoVmQoWYeqsVNH9H7UsSZpf8AkVa2kFrHsiXA7nufgQDjIB+DwQOwZ4kZh0JUE/kS6hsneFbeWRlAJ2gHrW5d23Iz4rcpOMjNNqkatLmCXZG5VnABAIpZEZQQwIxn+RrcuQNwyelRTbzIGQrtcqMnrjuK3Lt3bhjzQIPQ1DqEUs/DCMMlgrHo2zrV1eC3eJOE7tJuwF/hq3uop4hIpwOeQ3Igity7tuRnxW5d23Iz4oMpBIYHHWt6bd28Y85pZsyyIUICgYcnkc0GU5wRyoMrdGBo2ry6nctvmjXamCh2g08MpldeC/zButyyY5bPfxWnW4Wa8lZCHM7hSc/b15VvlVdQgW3lZ5ZX2nb9OG5ZzV3ayQfLxp1mhEDe4I51LayC7dTuX604TCMtyHTBHSnt3d2VomKnUSTyP2nv7UbeRYnTguYUvSSgB5p6eRWl8kveGm39c21T25cgaiWdHBVJVaTAmbYQUO7JKkdjV/DJLd2OxnXHEy6jpyqTT4lubKLY7RgSFyc8z15kVwJeMV4L/MfNbuJjls9/FJG4+cQwv80xcpJjlgjsahtwYJ8mRAYlVlWEjBz19akR2tICYCGR32IIiUf3HYmrmKdl1A8FgWjgwAD1GMge1T2kqG/jgiYIVjOBnn5xWmiP5664cTRrsTCkYI/CbaI3CzlcuFwD4+M8Ec6bHzjOeRINQW8VvHsjXAzn3P5MsaSxsjZweuDire1htw3DU5Y5Yk5J/wBH/8QANBEAAgEDAgQFAwMBCQAAAAAAAQIDAAQREiETMUFRBRAiMnEgMGEjQoHBFBVAUFJikqGx/9oACAEDAQE/AP8ACpbTuRiNvk7VH4dAo9eWNT+HIVJiyD2p4JkGWjYDvj7/AIfbro4rDJPt+m/t1jYOowG6dj5gEnABJpkdfcpHyKVWYgKCTT2s6KWaMgfYsSTapn8+VxO0elEXU7chVvMJow2MHkR2Pl4mTw4xjYt5IjOwVRkk16LSNERQ0jHHzV/NxJdA5J/7UAMLxxKBxG3c9h2rxKbAWIddzVpNBEG4iZJOxxmp3R5WZF0qeQ+mG1eYEo6ZHQneorlotMU0ejoGHLyg/Uu55D+30rUf6V9InR11UzKqlmOAKlkku1KRRejPvapoTC2lmUnsOlWMIjQzv22/AqJzJLNcsNkB0irZR6533Cf9tXh6FuJM3NjinzcXhHdsfwKvXWG30KBvsBUESQ23HKa2xmpbyOaB1dAH/bVjBGINbqCW79hSC3MhlkAVCfQoHOvEggMWAAcGkdkYMpwRUbx3UG4+R2NRSNbuIZTlT7G/pVp6JriM89WofBokNf6s7Rpuaw15J1EKn/kau7gW8YVMBiNvwKtYGnly2dIOWNeITgAQr8tSxt/dwCgkuf61dkRpHAv7Rlvk1GOFaj/ama8OGbjPZSav2MlwEUZ0jGKs7wIBHJ7eh7Vf2yIBIgxk4IooBZhdWkaBk/jrTvqfONhyH4FTSvK+pvKGeSFtSn5HemvbaZNMqMKtIoi/FWZnwMAHpU8VvHIxeZsOclBTeIxIoWKM7DbOwqOKe6kLH+Wp2itINh8DuaZizFickmrORTbLv7RvUjmR2c8yafEkDaTsyHFW0/Al14yMYNS3IMpeNdOSCT1NarInUUkHdRjFXN0ZtKhdKryFSXge1WIA6tgfgfVaXPAZiVyCKuJeNKz4xmkco2oAH5GaHiUoGNCVNNJM2pz5AkeSySKCFdgOwP2EttUauZUUEnGawcZxtWD2oWbEJiRNTLkLRVgcEHOcVg77Gnj0hcNnK5+Kwc4wc1gintnSPWWG2MjtmoYDIrtrVQuMk/mpIXjcqd/yKwcZxtWDjONqwR0NaWzjBzRjwiMGyTnbtisHtRBHMUJlS0iGlGOW2bfFLImhTrXhcHBXrqq6lJSBAwI4ak/NaUJtpDKgVEXO++1QTJJxWbkjmQUkymBSMH0trBbG57ihKqgEOMi179aEql1OtQ7QABj/AKqvN2t9TZ9AyRTmNlIJQhfYNQwwx1q2dEguNQU+3CnrvS3LmKd9QDZXSK4iaM614XBxo66qZx+gwkXggLlc9fyKeTEkeAhIckEuDtilZRNIBJkFVyxfdfg1E8YNsNYIDSZJNRzIwtmkcagX3PTtV3r/ALPDqcMdTbj6RK4jMYPpJyfOORo2yuP5GakkeRtTnJ+yjlGDDmKlmklxqPLkP8n/AP/EAEIQAAIBAwEFBAYHBQYHAAAAAAECAwAEERIQEyExQQUiMlEUIGGBkbEjMDNCUnGhNEBicsE1U2CCkvAkQ0RQcOHx/9oACAEBAAE/Av8ACUtxFF4jx8qPaQ6R/rS9oRnxKRSsrDKnI/7C93Av3/hUvaC4+jHHzNEknJ2wTtC2Ry6ihfwe0Uk0UnhYH99JABJq4unlOOS+X1Npdl+4/Pof3ztB8Iqef1QJByKifXGreY9Z5I08TAV6Vb/3g2yzxxeI+6j2ivSM1BdLMcBSD9f2iOMZ9WOGSTwLmiCpwRx9W1GLeP8AL1bu70dxPF1PlQV5DwBJqKMySBRQGABVxNuY89elGGVo2mY/+9llFoiz1apX0Ru3kKNzOTneGrGaSTWGOcfWdokaUHXPqKpZgo5mmZLSJB7avog6CVf9j1Y2DIpHLHqXEwhjz16V3nbzJNBRa25P3v612fF3TIevLZxu7j+AfKr+TAWIVBHvJVX47G0448q9CtzxGfjUcSRrhR9ZdpNvGZhw6H1Oz48uz+VXkmuY+S8KsX1wtGenyNSJodl8j6lisqoQwwOnqXM29kz06VYQ/wDNPuq+fXIsQ/2aRQqhR0FX03KJeZ51BEIYse81NJvJGauzk8b+6mIUEnpUsrSvqNWCMZc5OBU0yxJqNSXM0p5n8hTLInMEVYTSMWVjnhU0m6jZq9KuM/aGrN5pFLOeHSrq73fdTxfKhPIJA+o52TLMR9G+DXpd0hwx+IqK/VuEi4qezVhri+G21+jtNX5nZYNifHmK7QXEwPmNkMLythfjQS3tVyef60/aDnwKBUEl3M3B8DqcbL+fH0Q99QxGWQLRKxR+xRVrmW61H86kcRoWPSrNDLM0rdPnV7JohI/Fw2WyaIEHsq/k0xBfxHZaxbuEeZ4mr8nfAeQrs9kDsD4jyogMMEVDbLCzletdovwRPfSgsQB1qRtxCqr4uSih2eSMs/eNBSXC9c423Nusy/xdDRBUkHnVtctEcHitXNusq72Pn89n/Qf5Nll+0J767R8Uf5VFE0r6RTNFaRYH/wBqSRpG1Mat4GmbHTqaRFRQqjhU8oijLfCmYsSTzNWUOiPUebV2g+Igvma7OX7Rqv5csIx051BHuolX412g+ZQv4RSjLAeZ2doN9Ko8lq3TXMg9uy9tzIAy+IVyq3vuSy/6tl62bhvZwqxUbxnPJBUI3jb5v8g8hT6tLaeeOFWlqyNrk59B6l9b6hvF5jnstLndNpbwn9Ku7XV9LH76sZA8RjPT5VLGY5GU9K7Pi7xk9wq41T3JVfyobu0h9vzqSRpGLNSKXYKOZqKJYkCiiQBk1czmZ/YOVWkO9k4+Ec9naJ+kQeyrSeOKGTPPNWiGWfW3Tidk7apnPtq2GZ4/z2X37Q35Cuzk7zt7qklSMd47Lm0EmWXxfPZZsWt0zVx9vJ/NVujPJozwPi/L6i5sj4o/9Oy1u933X8PypBbat4hGavpEeUaeg51Zyx7kLqwRWu1tl4Yz+tSytK+pqSN5DhRmra2EIyfFsu7redxfD86AJIAqCIRRhfjs7Q+2H8uyzj0Qjzbjts/2hNl+pE+fMVZz6FZAuWJ4U9tqibPFz1qK+TGJODU97Ao4HNBXmk4DiTUaCNFXyq8XTO3t412cnBn931LwxP4kFGwg9tTWGlSUOfZsjjaRwq0vZ0f3mJpbK3H3c0FCjAGKeREGWOKubwy91eC/PZZW2n6Rhx6bb6EugZea0gy6j27Z4jFIR8KibTKje3YyK4wwzSRRp4VA2SW0Mhyy8aFlbj7lKqqMKMbJYI5fEKRFRQq8vrJV0yuPbXZw70h9m2eO4PGOX3U1tc54oTXotx/dmrex0nVJ8PV0LnOkZ89rIrjDDNLaW6nOj92KIeag0FVeQA/wJfSOippbHGgl+QDr5+2iQOZoMrciDWpc4yKBB4g5qd5zc7tHxTPeW+C51CllRkVs4zWRjOa1DGc8KV1bkwNMsnpYbeDT5ZrUvmKVlbkwNFlXmQK1Lw7w2NJNNNIqyaQtWczSRnVzB57IjdzatMvKrW4cs0cnMda1pjOoYosBzOKDK3Ig0SBzNKytyINbxM41DNcqDo3JgaLoDgsBV2ruqaJAPfisgBcsK1pq06hny2byMjOsfHZ2j4E/Oozf4T8PDy5U/wBPeaCe6KZfRrpdHI4qZS14yg4zUMQiTTmn/tAe75Ve49Hb3UI9VhnyORUkubOJfb8quO5uoT4QO9WuJZo2h1DzzT/2iPd8qMe8vXTOMnjUa7m90A8KZfSLxlY8B/St2I71FHLNMQoJPSpNb65guFJxW/0rClv157LaSZNe7TVUEEg3sknMg1awb7OWwFo/8ReFWPdH9Kx6PdqFPA4/WmBuLtlJ4DP6VOi20DaM940dxuhjVrq4aR7aFunWrT0fUTHkNjkaXd7xxcas+dX2ndwaeXSr3w2/8tXMG5EbBjk86vJGYQp+IZNXVusKrpJ486i+zT+UVfRu6ppXPGoxiNB/CKmhlSffRDPspIZppxJKuAK3UnpuvT3fP3bJ45/Sd4iZoxXdwRvO6KVFVAnTFQRZudHMKflV3A7MskfMVG9yWUGAAZ4nFNFJ6aH093z91LFJ6aX093zpopPTQ+nu+fuqaCdJ97FxzQ3npia/FkZp11oy+YpBdQho91qBqGCaGVWMedljFJHvNS45U3hb8qsY3QPqXFSwzRz72IZqKGaWfeyDGKlgnjnMsQzmtM9xC4ddJ+7SNdoujcg+3FSPcKsemPPDvCraGXfGUpp9lS+lSjS0HHzqe3k3MKAZxnNXcUjrDpXOBxq8jd0jCrmri2d44iviVeVXPpBRN77qj+zT+UfUzozxlVbBq2txCvmTz9aa3maTUkuKt7TdtrZst+53ETyqNL4waFi7NmWTP/hr/8QAKxABAAIBAwMDBAIDAQEAAAAAAQARITFBURBhcYGRoSAwsfDB0UBg8VBw/9oACAEBAAE/If8AUvgEyzcr5pHv5GCych/4ODQvGUsRfgR0irq9dSi9SK19qa5nG/8AmuxQFrEQXZ5efsCiI0xi/wDM/wAxwt9vp9oAlI2TsEP1fKIwRrqBabtug9R5ajwkL7fffi0n02dlNY9cDUfpcj3e+fp1vAa8m3m5M+0IzQKIab+D3mBN312dKdm8+NoxhmwnwRtTDEpT5+53zH6D1yUQyl/lyzIdRnut/p1Kwr6HG/g953Puyzg8y8xRq2PhFAVcEyVv9XzCx3d8Gk4+u/A6ZBW2G5xx2wmJY+5fvlg0r6Lh20eWV+9h/MDMdMGd4OoK0Rpdt316qAq4Ir7OD2muPb+8fYrnymi5REr9S0gZa1b3icu48TCvh/M0ShbHi+DgiIgea37RN6Jyyj0DpNa3+9kVqCwusPhTB3iyYHSdGGWDvt7tDQa3M1mBxbINxbzDUCbtG5kmNN600fERFEz09kiqqsTuM/mfqPXSh3nYT3ONV4j2A5cs0eOw6ULcufHiEPfV4I0arS+IeB25p3CZI7fL+pUmv/Tp6xH1zKk1+A6VVP5CO2I16yqSg/vHgkdmNQ1Wh2nkGU1SlR6wS9o7x5jPd3OYYdUAorpwkf8ABh10GkmVi6nHiY0tLxt/voZw6Q/s2jxd0Oeq8EAhnY3XLEthZSWDCgAIuNdnLErtLWYY3vBP06CfEEbv95MPca9zOGfkZ27D3gUVLv2jOOcnwdAasdOSZXCRT2H9ulU4ELTqx7x1LXHyPrEGF3U7ykX6M/RgzF6jolhm/wCpmBe4N+5NYj803EnuRFWh7kQTdY+kGdle6j8ZfiDbknrFvLESUBayw9ozOjd/p08Av7y0mNg5xGOS3rdO4bhD8/bp+o4lnDKesANFtBu9Cx1JEaZwAs9o78qEij4zMACj6xKdm/DxERpi652O8JreV01rySzI4ERtdas03lxdcBtR8ng4Jceprwerx2Oly3HVgkLVoJvs1XfocvJ/PS/JuP46OrK5+/46YBwVekZDuD/czXWvsTY7SovLC1iaofAR5nUvBcMuyPw8Upfu0+zro77xfH1io9M216a6T8QBlu2IrdvJlUQ4JU2JZfyPRSMrp4Op7XqHaY/1J1eZi7XJO3B6VQjvLHOcdKAe4xEry8rKcR2OhIaWiawCKH3MR6OeKA9+t/QPT8xqWubuCSYa1NP7/T+HDPWqEd5QB9bfz/jO293LhFGdiv8ARG5rK6hvxA+qD2AcuIZZnZuZGUbXD6Q5Mxym1UaGkcsV8krrBxbUTsFczZPdeJ8FDcpAsObxUyJmNc6S2xHDcIszu1PONM69KLVfia2aXd0dseTWs3v32a3KtzVd7wuyHK1CLM7NwewDlxBr8Y3LfT15igtaJ8ZzcvzuFqagD5IFr1Gb1n5gsxQLXEKApzSaz5uYAaIC3YRK8Sqp2nZxU0e6L2qASkFz5nz4a3zTzcXEy/g3ibxchZRBtN11hVgspHyYZghMOKuU69nolxEW9PSLpKBVzRKFvpN00qeZRxXNlt5m01Bmrwte0Nwsd53j5FV13YLotSu0Z7bbtCNxxXaAd2Itj7T27TL5y9ZjMv0A2FAFjo2YASsjbtRMUP1iCqNQ863LMVT5GOqtFu0/WcQeaiuoyBSWe0PZFtjBkmPG0dT5dAjXSqdtJokf3SCAxpKe1qvEDdeueJwugkZc5ECMeT8Iy5yIIB3PfWa3GxTbtDQ3CU2dlZKJus1mr/mbRC1bC4VI1tD9rJVx3VraedYFr1YeNJmQC866zEMI4VA2EwKKn/lpQ2aa05ZRky2y/t6TvBhfYtI/JDmA1iDCYqZobvefvOPs2+reKs7p9W0tCsn4lrwr/DMbtkK155fz/wDGv//EACsQAQACAQMDAwQDAQADAAAAAAEAESExQWEQUXGBkaEgMLHBQNHwYFBw8f/aAAgBAQABPxD/AJLH8aaFw3cP0ZWuWKMbCNEs/wDAKArF0aaQZGkowAEJ/e0bVepl3ddBhZnbjf8AExFI3V7H+aGdZGwQyScGPL7F8wNiNIwmVp6fZ5/mMrVnh+1ZQMhskI8q8Ozv9Xs/hftDQve9kEQRsellFCwy/SJUZ3GLPAF5p5Pvl3z1wj9LBE1sAerHELQKT6dSd9po+lGgseA7HMOneaC/LMKzWvYasGOh+AKmODlG/c8EKhfNvWdB0xRU8WxLCiw5ihCrdUPYgdFWoDqw/cycWo8BX0XMAhyyznQJvvnWCjueF9KjW0Btx6fRgM29x/QgGD3YiH+lB7jgPBKcZnxHL6sNsAqugECsnx/2mqwUGbYBLhLfzJgBFbaiFaR2bi+gJ0uije+3dXuvSz7QnR1yDtPoEriGqDb3s1TdxKu8sti1u5s9QAKugROZAY2dcdTbAKroBA2p4Z3eWYe43/MLfdSO+EJoPI+kKqrCTWnT1RygC+W9CM26x+wwEMIyo/zCnU1OAuJry8e0EuwqKoTgUSHg9e0RsUGq/WWA1TREAXPcsZqopQXNbrBK0luhQS0SdOIauIg1bxn+xhxcVtNnbxBAJokuIg4J63SHSvr9IidLS/Mke1EZVzogA0jhE6AV0KuIhatr3WEy4S9IArZXzh0FYhltGAnF7y3wjg2VGrVp2M4MZYCALfMpcJFNtkWegr7TqzYOAdhgmuBXnzdHFd3Y9ZvLA7P6BFUU1fDnowPlHmkiLRPvvQqcP19noR7bU8ssoJWR3DQQyjUhYxDojqq3ZcrO6n08EE+ylyqleWBFu7C/yxAUF3d4OFhAd1qAA2K6IKAf+jaOBaRqJDTJcvKBdhuNECIokLVnn8HRFbpZ98J3g/uwl+X07zL+D/O4IO9sHY7EyMovaOxywOBaAlI7p77EeoI3WV9Yz8Eiguc/uwva/lYqSiAN9ImEVbLvmYwzufdn/wBOFUAAUBRE2gPdS3y/zK9MNYHfx8kHeo8IkaVZg3CREEi3WCvQuGGVa6DCzxKz/BihjchTEWkDeQUXVfRY7VTb38nQchzOTshABJq1ZLPdhXeN0V4X2GHnRvItY2NvhDWvFy/Pf7dmcEsKaBsNglsSgQlNC97eWGdWRoBHJsu4Pd5ZSWKeZ26L+7fclIYnf3ABMDBkd246JtVPwNEVhin5OivgguE0/JkwN9LVJwdDoGXxxeYgBEaR2Y9K2q8OiIt7fsxHUCBoV1QAAAUB9dntyGsUAImowY7Ts/2EP0KEYYOEF8W5hGiyLKbIkXBkTeWcUg9O0QYkdtDldopYLW2IKAq0GrLPKfIP1FLjA1VhipflPo5tvgLpho9rdEY7busR59fN+j5ZUvYwBlwaKlNtgj1as6TRduFnayikj1avDj3WE+IFuLVdiIfYZfd3Y7JoesSlmS8Zl+zq81WFe4iWDx/3GVJ2o8g7J0Lw77oDVYWwzOJghKO+woO6ABF3Njl8ECG737OjVsGXe3eXqgG9RquX+m6PLXVG11slmaqHvi89OCvi5mw6kZelmLcy3zUI2cFE4wcR0S2utUJUtNB9xMQrhxeJfR3by6p+Cp7RNzl0JUA9WiIZmDyD3+kDT478uvH/AMXLazdgxPRfxuTAGvmMEBtCF+n/AAijMS3Yjo0rjpDHv8A+Y27tEPibQK2iwgtNUsBjkhlsG6hbwHlJlu4vUZnWoCyMJ6QEG6yQM8wVlRqR8pZ4/WuntHmQWVKVnyza4qKWDdgqJVNVPac/4IfMGQKmzTB7dLGvSsXerY3r0CVHRjQRrZlcKI9FkrUJehDaw2HXC5wexD5nOcCHxOY/APmIhpql+EKW3bPwjwwaq0EbRk1D/CCknQK+ZVf3W6u1HiXxkrAv3Jb7GfhEQAFqtBHAq0hAYIBERLEn+Z2lQPSYk9OIHY2+rEpmpTqtlLXl8oKx36AinK+jDO5SkGP2LWo1V3vjT+SGSubWm1BQCG8tp3cJ0Vuy1jUiwjJVtr3wzAYAQbYKPLBzW9ZBzUU6mtwLmTiw9pm+HeIyJtSGwQ6vEfNBL0u6gy6GPXeqD1AgF3NyWCHgx5Za/MFbpVMHM8Gy1jlYII/a0KdIMyDZau7msZikD7tRg5ylO/UhDPNTO4pDcAg3ELqKRU+kLT9UbdCEarsZwkOxJBYUazD/AH4RlyobColoQHZI88EIapK3GXkOh4XWAlfgzw2dC4RdVpKw9qvgDkGrNimLucxiCvjKF+4ASkYc2sS4dLjUK9WDVRbsxSH8qnZmsGqi3ZikysRRixFBHUYGz0DTjj0Ed6i57WQ4p3XVlXZEp5wYv6kcrxGo88irhIWiDupF17+5QyyCQco6CbjKRWLw3oBGBFECw6SRK+96CgywNOUUHI0xotVgEEGAGUpFS1BVBBX5FGqet0Sqp7NrRj+5wG6oeTJBtiU8EY0pR8jKQseCJWXUKA6n4H2cXBVZDXIpCNNOnTGgfU/Zdl9CNzetsLq26v8ADwjOuc4rUjGNoKPF6D/01//Z" alt="Misr For Dyeing &amp; Processing logo" style="height:72px;width:auto"></div>
+  <cite>Misr For Dyeing</cite>
+  <figure style="margin:34px auto 0;max-width:760px"><img src="misr-for-dyeing-facility.jpg" alt="Misr For Dyeing &amp; Processing facility" width="1890" height="1758" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block"><figcaption style="margin-top:10px;font-size:13px;color:var(--grey)">Misr For Dyeing &amp; Processing. Photo provided by the company.</figcaption></figure>
+</div></div></section>
+
+<style>.oee{background:var(--bg)}.cmpwrap{max-width:820px;margin:28px auto 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}.cmp{margin-bottom:24px}.cmp:last-child{margin-bottom:0}.cl{font-weight:700;color:var(--navy);margin-bottom:10px}.br{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;margin:6px 0;font-size:14px}.mt{color:var(--grey);white-space:nowrap}.tr{background:#edf1f7;border-radius:8px;height:22px;overflow:hidden}.fl{height:100%;border-radius:8px}.fl.n{background:var(--blue)}.fl.o{background:#9aa9bf}.br b{color:var(--navy);text-align:right}.note{max-width:820px;margin:14px auto 0;font-size:13px;color:var(--grey);text-align:center}@media(max-width:700px){.br{grid-template-columns:84px 1fr 52px;gap:8px}.cmpwrap{padding:20px}}</style>
+<section id="results" class="oee"><div class="container">
+  <div style="text-align:center"><div class="kick">Example analysis</div><h2>What an OEE comparison looks like</h2><p style="color:var(--grey);max-width:640px;margin:10px auto 0">A monthly OEE view of two machines at a manufacturing client, August 2025. The same view shows where each machine loses time, so teams know what to fix first.</p></div>
+  <div class="cmpwrap">
+<div class="cmp"><div class="cl">Average OEE</div>
+<div class="br"><span class="mt">New machine</span><div class="tr"><div class="fl n" style="width:36%"></div></div><b>36%</b></div>
+<div class="br"><span class="mt">Old machine</span><div class="tr"><div class="fl o" style="width:24.5%"></div></div><b>24.5%</b></div></div><div class="cmp"><div class="cl">Average Performance</div>
+<div class="br"><span class="mt">New machine</span><div class="tr"><div class="fl n" style="width:71%"></div></div><b>71%</b></div>
+<div class="br"><span class="mt">Old machine</span><div class="tr"><div class="fl o" style="width:50%"></div></div><b>50%</b></div></div>  </div>
+  <p class="note">Figures as reported in the client's August 2025 OEE dashboard. Shown for illustration of the method. They are not a claim about results delivered by PerFormaTech.</p>
+</div></section>
+
+<section id="process"><div class="container">
+  <div class="sh"><div class="kick">How we work</div><h2>From data to daily routine</h2><p>Four steps from how a line is measured today to improvements that hold.</p></div>
+  <div class="grid4">
+    <div class="card"><div class="num">01</div><h3>Assess</h3><p>Walk the line, review current KPIs and agree on definitions.</p></div>
+    <div class="card"><div class="num">02</div><h3>Measure</h3><p>Capture Availability, Performance and Quality consistently, with losses recorded.</p></div>
+    <div class="card"><div class="num">03</div><h3>Improve</h3><p>Work with the team on the root causes of the largest losses.</p></div>
+    <div class="card"><div class="num">04</div><h3>Sustain</h3><p>Build daily reviews and standards so the gains stay in place.</p></div>
+  </div>
+</div></section>
+
+<section id="calculator" class="alt"><div class="container">
+  <div class="sh"><div class="kick">Free tool</div><h2>OEE calculator</h2><p>Enter your line figures to see Availability, Performance, Quality and OEE. Example values are pre-filled.</p></div>
+  <div class="calc">
+    <div>
+      <label for="inp-planned">Planned production time (hours) <span id="label-planned">8.0 hrs</span></label><input type="number" id="inp-planned" value="8" step="0.5" min="1">
+      <label for="inp-down">Unplanned downtime (minutes) <span id="label-down">45 mins</span></label><input type="number" id="inp-down" value="45" step="5" min="0">
+      <label for="inp-speed">Ideal speed (units per hour) <span id="label-speed">1,200 u/h</span></label><input type="number" id="inp-speed" value="1200" step="50" min="10">
+      <label for="inp-total">Total units produced <span id="label-total">8,200 units</span></label><input type="number" id="inp-total" value="8200" step="50" min="0">
+      <label for="inp-defect">Scrap / defective units <span id="label-defect">180 units</span></label><input type="number" id="inp-defect" value="180" step="10" min="0">
     </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-badge">
-          <i class="fa-solid fa-industry"></i> Industrial Performance Consulting
-        </div>
-        <h1 class="hero-title">
-          Helping Manufacturing Leaders <span class="gradient-text">See, Understand & Improve</span> Performance.
-        </h1>
-        <p class="hero-subtitle">
-          From production lines and day-to-day operations to executive visibility. We eliminate bottlenecks, uncover hidden capacity, and transform manufacturing data into measurable bottom-line profit.
-        </p>
-        <div class="hero-cta-group">
-          <a href="#assessment" class="btn-primary"><i class="fa-solid fa-calendar-check"></i> Schedule a Plant Visit</a>
-          <a href="#calculator" class="btn-secondary"><i class="fa-solid fa-calculator"></i> Try OEE Calculator</a>
-        </div>
-      </div>
-
-      <!-- Live Simulation Dashboard Card -->
-      <div class="telemetry-card">
-        <div class="telemetry-header">
-          <div>
-            <div style="font-weight: 700; color: #fff; font-size: 15px;">Packaging Line 03 Telemetry</div>
-            <div style="font-size: 12px; color: var(--text-muted);">Real-time OEE Stream</div>
-          </div>
-          <div class="live-indicator">
-            <span class="pulse-dot"></span> CONNECTED
-          </div>
-        </div>
-
-        <div class="metric-row">
-          <div class="metric-box">
-            <div class="metric-val" style="color: #60a5fa;">92.4%</div>
-            <div class="metric-label">Availability</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val" style="color: #38bdf8;">88.1%</div>
-            <div class="metric-label">Performance</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val" style="color: #34d399;">98.6%</div>
-            <div class="metric-label">Quality</div>
-          </div>
-        </div>
-
-        <div class="overall-oee-box">
-          <div>
-            <div style="font-size: 12px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Overall Equipment Effectiveness</div>
-            <div style="font-size: 13px; color: #94a3b8; margin-top: 2px;">Benchmarked against World-Class standard</div>
-          </div>
-          <div class="oee-number">80.3%</div>
-        </div>
-      </div>
+    <div class="res">
+      <div class="r"><span>Availability (Run Time / Planned)</span><b id="res-avail">90.6%</b></div>
+      <div class="r"><span>Performance (Actual / Ideal)</span><b id="res-perf">94.3%</b></div>
+      <div class="r"><span>Quality (Good / Total)</span><b id="res-qual">97.8%</b></div>
+      <div class="big"><small>Overall Equipment Effectiveness</small><div id="res-oee">83.5%</div><span class="badge" id="res-badge">Typical range</span></div>
+      <a class="btn btn-p" href="#contact">Book a Plant Assessment</a>
     </div>
-  </section>
+  </div>
+</div></section>
 
-  <!-- Services Section -->
-  <section id="services" class="section-pad" style="background: rgba(0,0,0,0.2);">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">Core Expertise</span>
-        <h2 class="section-title">Engineered For Measurable Shop-Floor Impact</h2>
-        <p class="section-desc">Practical improvement methodologies that bridge the gap between machine operations and executive decision-making.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fa-solid fa-chart-line"></i></div>
-          <h3 class="service-title">OEE & TEEP Optimization</h3>
-          <p class="service-text">Rigorous measurement and elimination of the Six Big Losses. We identify root causes behind micro-stops, slow cycles, and changeover delays.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fa-solid fa-gauge-high"></i></div>
-          <h3 class="service-title">BI & Decision Support</h3>
-          <p class="service-text">Custom production dashboards and Power BI reporting frameworks giving plant managers real-time visibility over line output and KPI deviations.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-          <h3 class="service-title">Root Cause Investigation</h3>
-          <p class="service-text">Systematic investigation methodologies (Fishbone, 5-Whys, DMAIC) to solve recurring technical downtime and quality defects permanently.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fa-solid fa-recycle"></i></div>
-          <h3 class="service-title">Lean Manufacturing & 5S</h3>
-          <p class="service-text">Optimizing shop-floor workspace organization, standard work execution, and flow to minimize physical waste and operator idle time.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fa-solid fa-microchip"></i></div>
-          <h3 class="service-title">Operational Excellence</h3>
-          <p class="service-text">End-to-end operational reviews establishing standard operating procedures (SOPs), Good Documentation Practices (GDP), and capacity utilization.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon-box"><i class="fa-solid fa-users-gear"></i></div>
-          <h3 class="service-title">Supervisory Training</h3>
-          <p class="service-text">Hands-on workshops training frontline supervisors and line leaders to identify bottlenecks, execute GEMBA walks, and sustain daily KPIs.</p>
-        </div>
-      </div>
+<section id="insights"><div class="container">
+  <div class="sh"><div class="kick">Insights</div><h2>OEE explained, one component at a time</h2><p>Our daily series on LinkedIn covers how to define and measure each part of OEE so teams calculate it the same way.</p></div>
+  <div class="grid4">
+    <div class="card"><div class="ic">KPI</div><h3>KPI Definition Card</h3><p>Why two teams can report different OEE for the same line, and what to agree before calculating.</p></div>
+    <div class="card"><div class="ic">A</div><h3>Availability</h3><p>Defining Planned Production Time, Planned Stops and Run Time before you calculate.</p></div>
+    <div class="card"><div class="ic">P</div><h3>Performance</h3><p>Documenting the reference speed and Ideal Cycle Time behind the Performance figure.</p></div>
+    <div class="card"><div class="ic">Q</div><h3>Quality</h3><p>Good Count, Rework and Scrap: agree the definitions so the Quality number means something.</p></div>
+  </div>
+  <div class="dl">
+    <div>
+      <h3>Free download: OEE KPI Definition Card</h3>
+      <p>A one-page checklist of the definitions a team should agree before calculating Availability, Performance, Quality and OEE.</p>
+      <a class="btn btn-w" href="performatech-kpi-definition-card.pdf" download>Download the PDF</a>
     </div>
-  </section>
-
-  <!-- Interactive OEE Calculator Section -->
-  <section id="calculator" class="section-pad">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">Diagnostic Tool</span>
-        <h2 class="section-title">Interactive OEE Calculator</h2>
-        <p class="section-desc">Test your line metrics below to evaluate Availability, Performance, and Quality yield in real-time.</p>
-      </div>
-
-      <div class="calc-wrapper">
-        <div class="calc-inputs">
-          <div class="input-group">
-            <label class="input-label">Planned Production Time (Hours) <span id="label-planned">8.0 hrs</span></label>
-            <input type="number" id="inp-planned" class="input-field" value="8" step="0.5" min="1">
-          </div>
-          <div class="input-group">
-            <label class="input-label">Total Unplanned Downtime (Minutes) <span id="label-down">45 mins</span></label>
-            <input type="number" id="inp-down" class="input-field" value="45" step="5" min="0">
-          </div>
-          <div class="input-group">
-            <label class="input-label">Theoretical Speed (Units / Hour) <span id="label-speed">1,200 u/h</span></label>
-            <input type="number" id="inp-speed" class="input-field" value="1200" step="50" min="10">
-          </div>
-          <div class="input-group">
-            <label class="input-label">Total Units Produced (Actual) <span id="label-total">8,200 units</span></label>
-            <input type="number" id="inp-total" class="input-field" value="8200" step="50" min="0">
-          </div>
-          <div class="input-group">
-            <label class="input-label">Scrap / Defective Units <span id="label-defect">180 units</span></label>
-            <input type="number" id="inp-defect" class="input-field" value="180" step="10" min="0">
-          </div>
-        </div>
-
-        <div class="calc-results">
-          <div>
-            <div style="font-weight: 700; color: #fff; margin-bottom: 16px; font-size: 16px;">Calculated Breakdown</div>
-            <div class="res-metric">
-              <span class="res-label">Availability (Operating / Planned)</span>
-              <span class="res-val" id="res-avail">90.6%</span>
-            </div>
-            <div class="res-metric">
-              <span class="res-label">Performance (Actual / Theoretical)</span>
-              <span class="res-val" id="res-perf">94.3%</span>
-            </div>
-            <div class="res-metric">
-              <span class="res-label">Quality Rate (Good / Total Units)</span>
-              <span class="res-val" id="res-qual">97.8%</span>
-            </div>
-          </div>
-
-          <div class="final-score-box">
-            <span class="final-score-title">Overall Equipment Effectiveness</span>
-            <div class="final-score-num" id="res-oee">83.5%</div>
-            <div class="badge-status" id="res-badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">Strong / Near World-Class</div>
-          </div>
-
-          <a href="#assessment" class="btn-primary" style="justify-content: center; width: 100%; margin-top: 16px;">
-            Schedule a Diagnostic Assessment
-          </a>
-        </div>
-      </div>
+    <div class="doc" aria-hidden="true"><b>OEE KPI Definition Card</b><hr><small>Availability &middot; Performance &middot; Quality</small><small style="margin-top:8px">PerformaTech</small></div>
+  </div>
+  <div class="dl">
+    <div>
+      <h3>Free download: Data Integrity Knowledge Check</h3>
+      <p>A sample five-question quiz with an answer key, in the format we use after training workshops. Generic, so you can try it with your own team.</p>
+      <a class="btn btn-w" href="performatech-data-integrity-quiz.pdf" download>Download the PDF</a>
     </div>
-  </section>
+    <div class="doc" aria-hidden="true"><b>Data Integrity Knowledge Check</b><hr><small>ALCOA &middot; Good documentation</small><small style="margin-top:8px">PerformaTech</small></div>
+  </div>
+  <p style="text-align:center;margin-top:28px"><a class="btn btn-o" href="https://www.linkedin.com/company/https-performatech.netlify.app/" target="_blank" rel="noopener">Follow PerformaTech on LinkedIn</a></p>
+</div></section>
 
-  <!-- Assessment Request Section -->
-  <section id="assessment" class="section-pad" style="background: rgba(0,0,0,0.25);">
-    <div class="container">
-      <div class="contact-container">
-        <div style="text-align: center; margin-bottom: 32px;">
-          <span class="section-kicker">Get In Touch</span>
-          <h2 style="font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 10px;">Request an On-Site Assessment</h2>
-          <p style="color: var(--text-muted); font-size: 14px;">Let our Consultants visit your production floor to identify hidden bottlenecks and evaluate line OEE firsthand.</p>
-        </div>
-
-        <form id="assessmentForm" onsubmit="sendAssessmentToWhatsApp(event)">
-          <div class="form-grid">
-            <div class="input-group">
-              <label class="input-label">Your Name</label>
-              <input type="text" class="input-field" client name="Name" required>
-            </div>
-            <div class="input-group">
-              <label class="input-label">Company / Facility Name</label>
-              <input type="text" class="input-field" Company name="Company Name" required>
-            </div>
-            <div class="input-group">
-              <label class="input-label">Direct Phone / WhatsApp</label>
-              <input type="tel" class="input-field" placeholder="Mobile Number" required>
-            </div>
-            <div class="input-group">
-              <label class="input-label">Industry Sector</label>
-              <select class="input-field" style="color: #fff; background: #0c1424;">
-                <option>Pharmaceutical & Medical</option>
-                <option>Food & Beverage (FMCG)</option>
-                <option>Packaging & Printing</option>
-                <option>Chemical & Industrial</option>
-                <option>Chemical & Cosmotics </option>
-                <option>Other Manufacturing</option>
-              </select>
-            </div>
-            <div class="input-group form-col-full">
-              <label class="input-label">Primary Challenge or Objective</label>
-              <textarea class="input-field" rows="3" placeholder="Describe current line bottlenecks, changeover delays, or OEE goals..."></textarea>
-            </div>
-            <div class="form-col-full">
-              <button type="submit" class="btn-submit">Schedule a Plant Visit</button>
-            </div>
-          </div>
-        </form>
+<section id="contact" class="alt"><div class="container">
+  <div class="contact">
+    <div class="sh" style="margin-bottom:26px"><div class="kick">Get in touch</div><h2 style="font-size:30px">Book a plant assessment</h2><p style="font-size:16px">We visit your production floor to look for hidden bottlenecks and evaluate line OEE firsthand.</p></div>
+    <div class="notice" id="sent" role="status">WhatsApp should open with your details filled in. Press send there to finish. If it did not open, message us directly on 01027666894.</div>
+    <form name="assessment" id="aform" action="#">
+            <div class="fg">
+        <div><label for="f-name">Your name</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+        <div><label for="f-company">Company or facility</label><input id="f-company" name="company" type="text" required autocomplete="organization"></div>
+        <div><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div><label for="f-sector">Industry sector</label><select id="f-sector" name="sector"><option>Pharmaceutical and medical</option><option>Food and beverage</option><option>Packaging and printing</option><option>Textile and dyeing</option><option>Chemical and industrial</option><option>Other manufacturing</option></select></div>
+        <div class="full"><label for="f-challenge">Main challenge or goal</label><textarea id="f-challenge" name="challenge" rows="3" placeholder="For example: line bottlenecks, changeover delays, OEE goals"></textarea></div>
+        <div class="full"><button class="btn btn-p" type="submit" style="width:100%">Send request on WhatsApp</button></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="brand-logo" style="margin-bottom: 16px;">
-            <span class="brand-name">Performa<span>Tech</span></span>
-          </div>
-          <p style="color: var(--text-muted); font-size: 14px; max-width: 400px; line-height: 1.6;">
-            Helping manufacturing leaders see, understand, and improve production performance through data-driven analysis, Lean engineering, and practical shop-floor solutions.
-          </p>
-        </div>
-        <div>
-          <h4 style="color: #fff; font-size: 15px; margin-bottom: 16px;">Quick Links</h4>
-          <ul style="list-style: none; font-size: 14px; line-height: 2;">
-            <li><a href="#services" style="color: var(--text-muted); text-decoration: none;">Services</a></li>
-            <li><a href="#calculator" style="color: var(--text-muted); text-decoration: none;">OEE Calculator</a></li>
-            <li><a href="#assessment" style="color: var(--text-muted); text-decoration: none;">Plant Visit</a></li>
-            <li><a href="https://lnkd.in/p/esCfWp_A" target="_blank" style="color: var(--cyan-bright); text-decoration: none;">Official LinkedIn</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 style="color: #fff; font-size: 15px; margin-bottom: 16px;">Contact Us</h4>
-          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="color: var(--cobalt);"></i> 01027666894</p>
-          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 8px;"><i class="fa-solid fa-location-dot" style="color: var(--cobalt);"></i> Cairo, Egypt</p>
-          <p style="color: var(--text-muted); font-size: 14px;"><i class="fa-solid fa-clock" style="color: var(--cobalt);"></i> Mon - Fri: 8:00 AM - 5:00 PM</p>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div>&copy; 2026 PerformaTech. All rights reserved.</div>
-        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--silver-dark);">ENGINEERED FOR PRODUCTION EXCELLENCE</div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Live OEE Calculator Script
-    function calculateLiveOEE() {
-      const plannedHrs = parseFloat(document.getElementById('inp-planned').value) || 0;
-      const downMins = parseFloat(document.getElementById('inp-down').value) || 0;
-      const speedHr = parseFloat(document.getElementById('inp-speed').value) || 0;
-      const totalUnits = parseFloat(document.getElementById('inp-total').value) || 0;
-      const defectUnits = parseFloat(document.getElementById('inp-defect').value) || 0;
-
-      const plannedMins = plannedHrs * 60;
-      const operatingMins = Math.max(0, plannedMins - downMins);
-      const avail = plannedMins > 0 ? (operatingMins / plannedMins) : 0;
-
-      const operatingHrs = operatingMins / 60;
-      const theoreticalUnits = operatingHrs * speedHr;
-      const perf = theoreticalUnits > 0 ? Math.min(1.2, totalUnits / theoreticalUnits) : 0;
-
-      const goodUnits = Math.max(0, totalUnits - defectUnits);
-      const qual = totalUnits > 0 ? (goodUnits / totalUnits) : 0;
-
-      const oee = avail * perf * qual;
-
-      document.getElementById('res-avail').innerText = (avail * 100).toFixed(1) + '%';
-      document.getElementById('res-perf').innerText = (perf * 100).toFixed(1) + '%';
-      document.getElementById('res-qual').innerText = (qual * 100).toFixed(1) + '%';
-      document.getElementById('res-oee').innerText = (oee * 100).toFixed(1) + '%';
-
-      const badge = document.getElementById('res-badge');
-      if (oee >= 0.85) {
-        badge.innerText = 'World-Class Standard (>85%)';
-        badge.style.background = 'rgba(16, 185, 129, 0.2)';
-        badge.style.color = '#10b981';
-      } else if (oee >= 0.70) {
-        badge.innerText = 'Competent / Typical (70% - 84%)';
-        badge.style.background = 'rgba(0, 102, 255, 0.2)';
-        badge.style.color = '#38bdf8';
-      } else {
-        badge.innerText = 'Opportunity For Rapid Gains (<70%)';
-        badge.style.background = 'rgba(239, 68, 68, 0.2)';
-        badge.style.color = '#ef4444';
-      }
-    }
-
-    ['inp-planned', 'inp-down', 'inp-speed', 'inp-total', 'inp-defect'].forEach(id => {
-      document.getElementById(id).addEventListener('input', calculateLiveOEE);
-    });
-
-    calculateLiveOEE();
- function sendAssessmentToWhatsApp(event) {
-  event.preventDefault();
-
-  const phoneTarget = "201027666894";
-  const form = event.target;
-  
-  // جمع كل الحقول المكتوبة داخل النموذج تلقائياً
-  const inputs = form.querySelectorAll("input, select, textarea");
-  let messageDetails = "";
-
-  inputs.forEach((input) => {
-    // تجاهل الأزرار
-    if (input.type === "submit" || input.type === "button") return;
-
-    const value = input.value.trim();
-    if (value) {
-      // جلب اسم الحقل من الـ placeholder أو الـ label السابق له
-      const label = input.placeholder || input.name || "بيان";
-      messageDetails += `🔹 *${label}:* ${value}%0A`;
-    }
-  });
-
-  let fullMessage = `*طلب حجز زيارة ميدانية - PerformaTech*%0A%0A`;
-  fullMessage += messageDetails;
-
-  const whatsappUrl = `https://wa.me/${phoneTarget}?text=${fullMessage}`;
-
-  // فتح محادثة الواتساب
-  window.open(whatsappUrl, "_blank");
-}
-  </script>
+    </form>
+    <div class="alt2"><a class="btn btn-o" href="https://wa.me/201027666894" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-o" href="tel:01027666894">Call 01027666894</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="container">
+  <div class="fgrid">
+    <div><a class="brand" href="#top" style="color:#fff;margin-bottom:12px"><i style="background:var(--blue)">P</i><span>Performa<b style="color:#8fb3f5">Tech</b></span></a><p style="font-size:15px;max-width:360px">Manufacturing consulting in operational excellence, KPIs, OEE and continuous improvement.</p></div>
+    <div><h4>Explore</h4><a href="#about">About</a><a href="#services">Services</a><a href="#calculator">OEE calculator</a><a href="#insights">Insights</a></div>
+    <div><h4>Contact</h4><a href="https://wa.me/201027666894">WhatsApp</a><a href="tel:01027666894">01027666894</a><a href="https://www.linkedin.com/company/https-performatech.netlify.app/" target="_blank" rel="noopener">LinkedIn</a><span style="font-size:15px;display:block;padding:3px 0">Cairo, Egypt &middot; Mon-Fri 8:00-17:00</span></div>
+  </div>
+  <div class="fb">&copy; 2026 PerformaTech. All rights reserved.</div>
+</div></footer>
+<a class="wa" href="https://wa.me/201027666894" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 1 0 16 3zm0 23.7c-2 0-3.900-.6-5.600-1.600l-.4-.2-4 1 1.100-3.900-.3-.4A10.700 10.700 0 1 1 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.6-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.200-1.200 2.800s1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.800 5.100.8.400 1.400.6 1.900.7.800.3 1.500.2 2.100.1.600-.1 1.900-.8 2.200-1.500.3-.7.300-1.400.2-1.500-.1-.2-.3-.2-.6-.4z"/></svg></a>
+<script>
+function calc(){var g=function(i){return parseFloat(document.getElementById(i).value)||0};
+var ph=g('inp-planned'),dm=g('inp-down'),sp=g('inp-speed'),tu=g('inp-total'),du=g('inp-defect');
+var pm=ph*60,om=Math.max(0,pm-dm),av=pm>0?om/pm:0,th=om/60*sp,pf=th>0?Math.min(1.2,tu/th):0,ql=tu>0?Math.max(0,tu-du)/tu:0,oee=av*pf*ql;
+var s=function(i,v){document.getElementById(i).textContent=v};
+s('label-planned',ph.toFixed(1)+' hrs');s('label-down',dm+' mins');s('label-speed',sp.toLocaleString()+' u/h');s('label-total',tu.toLocaleString()+' units');s('label-defect',du.toLocaleString()+' units');
+s('res-avail',(av*100).toFixed(1)+'%');s('res-perf',(pf*100).toFixed(1)+'%');s('res-qual',(ql*100).toFixed(1)+'%');s('res-oee',(oee*100).toFixed(1)+'%');
+var b=document.getElementById('res-badge');
+if(oee>=.85){b.textContent='85% or higher';b.style.background='#e6f6ee';b.style.color='#0a5c3e'}
+else if(oee>=.70){b.textContent='70% to 84%';b.style.background='#e8f0fe';b.style.color='#0f47ad'}
+else{b.textContent='Below 70%: room for gains';b.style.background='#fdecea';b.style.color='#a32a1f'}}
+['inp-planned','inp-down','inp-speed','inp-total','inp-defect'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+document.getElementById('aform').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=function(n){return f.elements[n].value.trim()};
+var t='Plant assessment request%0AName: '+encodeURIComponent(v('name'))+'%0ACompany: '+encodeURIComponent(v('company'))+'%0APhone: '+encodeURIComponent(v('phone'))+'%0ASector: '+encodeURIComponent(v('sector'))+'%0AChallenge: '+encodeURIComponent(v('challenge'));
+document.getElementById('sent').style.display='block';window.open('https://wa.me/201027666894?text='+t,'_blank')});
+if(location.search.indexOf('sent=1')>-1){document.getElementById('sent').style.display='block';document.getElementById('contact').scrollIntoView()}
+</script>
 </body>
 </html>
